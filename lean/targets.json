@@ -24,6 +24,30 @@
           "value": "该猜想研究由变动的二项式系数幂构成的形式指数的全部系数整性，准确的指数 n−k+1 对整性至关重要。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero has L coefficient zero and A coefficient one. At k=0 or k=n the binomial coefficient is one.",
+        "correspondence": {
+          "conclusion": "For each m ∈ ℕ, the degree-m coefficient is the rational image of an integer.",
+          "correspondence": "The frozen manuscript, bilingual publication fields and exact target preserve the same bounds, weight, substitution and conclusion.",
+          "definitions": "The source logarithm uses the diagonal n+k=m, ordinary binomial coefficients, exponent n−k+1 and rational divisor n. The exponential is the formal composition exp ∘ L.",
+          "hypotheses": "Work over ℚ[[x]] with positive n and 0 ≤ k ≤ n. Each diagonal contributes finitely.",
+          "reviewer": "site-review--yCHheAIMFlgX8UBnhpwOcnnnHOWBmHoSov2SBHKA6A",
+          "scope": "This is the full A181080 conjecture. The companion A181081 describes its logarithm. The source gives a different exponent n−k as an example of a nonintegral series.",
+          "source_statement": "OEIS A181080 revision 6, NAME, first COMMENTS line, OFFSET and AUTHOR, reproduced in oeis/oeisdata at de48538e52019dc132e250666b0d677b40045ceb."
+        },
+        "dependencies": "The exact target elaborates in Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The cited theorem proves the target by definitional equality.",
+        "domains": "Natural number indices n, k and m, rational formal power series and integer witnesses.",
+        "evidence": {
+          "audit_sha256": "e6d8c51b96e123df1f7e9dd6e3cb43e3421a26d6bcecfdb6b92ae4c315eacf58",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4cea97e0d17215520e9faf0c669caf2b3b8eb3af7ea35b887353d27bfe0db1dc"
+        },
+        "nonvacuity": "The source bounds admit (n,k)=(1,0) and give the initial terms 1+x+2x².",
+        "preparer": "site-publication-9458a73e28d82e4791ef55ec5e1e4e4b358b54ec",
+        "reviewer": "site-review--yCHheAIMFlgX8UBnhpwOcnnnHOWBmHoSov2SBHKA6A",
+        "source_sha256": "d89f5d73fb9601048a63ca053fa150136b6bb4e84269d80563a8c8ec29fabd05",
+        "target_digest": "45cd542875254afd9ab6ba2d3efee3fc54d9ed68c5e3bcdaabda3153c6ae88fd"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "9458a73e28d82e4791ef55ec5e1e4e4b358b54ec",
         "sha256": "d89f5d73fb9601048a63ca053fa150136b6bb4e84269d80563a8c8ec29fabd05"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "45cd542875254afd9ab6ba2d3efee3fc54d9ed68c5e3bcdaabda3153c6ae88fd"
     }
   }

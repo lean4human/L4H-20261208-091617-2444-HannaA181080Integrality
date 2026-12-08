@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\[L(x)=\\sum_{n=1}^{\\infty}\\sum_{k=0}^{n}\\binom{n}{k}^{n-k+1}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x))=\\sum_{m=0}^{\\infty}a_m x^m.\\]",
+      "id": "rational-diagonal-sum",
+      "lean_fragment": "if 0 < n ∧ n + k = m then\n          ((n.choose k : ℕ) : ℚ) ^ (n - k + 1) / (n : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In particular \\(L(0)=0\\), so the formal exponential is defined and \\(a_0=1\\).",
+      "id": "formal-exponential",
+      "lean_fragment": "let A : PowerSeries ℚ := PowerSeries.subst L (PowerSeries.exp ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is \\(a_m\\in\\mathbb Z\\) for every \\(m\\in\\mathbb N\\)?",
+      "id": "integer-coefficients-all-degrees",
+      "lean_fragment": "∀ m : ℕ, ∃ z : ℤ, PowerSeries.coeff m A = (z : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9458a73e28d82e4791ef55ec5e1e4e4b358b54ec",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the exact rational formal exponential in OEIS A181080 and quantifies over all coefficients, including degree zero.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A181080 on October 2, 2010. The TrureTuring theorem HannaA181080Integrality.result at the cited revision proves the whole conjecture using a Dold congruence criterion. OEIS credits G. C. Greubel for the coefficient table and additional programs.",
+      "motivation": "Paul D. Hanna asks whether the ordinary coefficients of an exponential of weighted binomial sums are all integers.",
+      "statement": "Define the ordinary formal power series\n\\[L(x)=\\sum_{n=1}^{\\infty}\\sum_{k=0}^{n}\\binom{n}{k}^{n-k+1}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x))=\\sum_{m=0}^{\\infty}a_m x^m.\\]\nIs \\(a_m\\in\\mathbb Z\\) for every \\(m\\in\\mathbb N\\)?",
+      "title": "Hanna’s OEIS A181080 integrality conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 命题保留 OEIS A181080 的有理形式指数，整性覆盖全部非负次数，包含常数项。",
+      "credit": "Paul D. Hanna 于 2010 年 10 月 2 日提出猜想。所引固定版本的 TrureTuring 声明 HannaA181080Integrality.result 通过 Dold 同余判据证明完整命题。OEIS 将系数表和增补程序归功于 G. C. Greubel。",
+      "motivation": "Paul D. Hanna 提问，变指数二项式系数加权和的形式指数是否具有全整系数。",
+      "statement": "定义普通形式幂级数\n\\[L(x)=\\sum_{n=1}^{\\infty}\\sum_{k=0}^{n}\\binom{n}{k}^{n-k+1}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x))=\\sum_{m=0}^{\\infty}a_m x^m.\\]\n是否对每个 \\(m\\in\\mathbb N\\) 都有 \\(a_m\\in\\mathbb Z\\)？",
+      "title": "Hanna 的 OEIS A181080 整系数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091617-2444-HannaA181080Integrality",
+  "review_scope": {
+    "boundary_cases": "Degree zero has L coefficient zero and A coefficient one. At k=0 or k=n the binomial coefficient is one.",
+    "correspondence": {
+      "conclusion": "For each m ∈ ℕ, the degree-m coefficient is the rational image of an integer.",
+      "correspondence": "The frozen manuscript, bilingual publication fields and exact target preserve the same bounds, weight, substitution and conclusion.",
+      "definitions": "The source logarithm uses the diagonal n+k=m, ordinary binomial coefficients, exponent n−k+1 and rational divisor n. The exponential is the formal composition exp ∘ L.",
+      "hypotheses": "Work over ℚ[[x]] with positive n and 0 ≤ k ≤ n. Each diagonal contributes finitely.",
+      "reviewer": "site-review--yCHheAIMFlgX8UBnhpwOcnnnHOWBmHoSov2SBHKA6A",
+      "scope": "This is the full A181080 conjecture. The companion A181081 describes its logarithm. The source gives a different exponent n−k as an example of a nonintegral series.",
+      "source_statement": "OEIS A181080 revision 6, NAME, first COMMENTS line, OFFSET and AUTHOR, reproduced in oeis/oeisdata at de48538e52019dc132e250666b0d677b40045ceb."
+    },
+    "dependencies": "The exact target elaborates in Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The cited theorem proves the target by definitional equality.",
+    "domains": "Natural number indices n, k and m, rational formal power series and integer witnesses.",
+    "nonvacuity": "The source bounds admit (n,k)=(1,0) and give the initial terms 1+x+2x².",
+    "preparer": "site-publication-9458a73e28d82e4791ef55ec5e1e4e4b358b54ec",
+    "reviewer": "site-review--yCHheAIMFlgX8UBnhpwOcnnnHOWBmHoSov2SBHKA6A",
+    "source_sha256": "d89f5d73fb9601048a63ca053fa150136b6bb4e84269d80563a8c8ec29fabd05",
+    "target_digest": "45cd542875254afd9ab6ba2d3efee3fc54d9ed68c5e3bcdaabda3153c6ae88fd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A181080, NAME (%N), first COMMENTS line (%C), OFFSET (%O 0,3) and AUTHOR (%A, Paul D. Hanna, Oct 2, 2010). Archived revision #6, Sep 22, 2025.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A181080 on October 2, 2010. TrureTuring records a complete Lean proof of the literal all-degree conjecture in HannaA181080Integrality.result (fixed revision 319003fd4fb142c40fd66dcc33ac1295944461b1). The proof applies a Dold congruence criterion to the weighted binomial array. The source dossier records that the literature screen is incomplete.",
+    "revision": "9458a73e28d82e4791ef55ec5e1e4e4b358b54ec",
+    "sha256": "d89f5d73fb9601048a63ca053fa150136b6bb4e84269d80563a8c8ec29fabd05"
+  },
+  "source_digest": "d89f5d73fb9601048a63ca053fa150136b6bb4e84269d80563a8c8ec29fabd05",
+  "sources": {
+    "README.md": {
+      "sha256": "d89f5d73fb9601048a63ca053fa150136b6bb4e84269d80563a8c8ec29fabd05"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Exp\nimport Mathlib.RingTheory.PowerSeries.Substitution\n\nopen Finset\n\nnoncomputable def wishpool_target_prop : Prop :=\n  let L : PowerSeries ℚ := PowerSeries.mk fun m =>\n    ∑ n ∈ Finset.range (m + 1),\n      ∑ k ∈ Finset.range (n + 1),\n        if 0 < n ∧ n + k = m then\n          ((n.choose k : ℕ) : ℚ) ^ (n - k + 1) / (n : ℚ)\n        else 0\n  let A : PowerSeries ℚ := PowerSeries.subst L (PowerSeries.exp ℚ)\n  ∀ m : ℕ, ∃ z : ℤ, PowerSeries.coeff m A = (z : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "45cd542875254afd9ab6ba2d3efee3fc54d9ed68c5e3bcdaabda3153c6ae88fd"
+  },
+  "target_id": "proposition"
+}
