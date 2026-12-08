@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard excludes n=0. Degree zero has an empty contribution and the k=n terms have exponent one.",
+      "clause": "rational-diagonal-sum",
+      "conclusion": "The exponent is n−k+1 and the divisor is the rational cast of n.",
+      "definitions": "PowerSeries.mk assigns the rational coefficient to each m. The two Finset ranges and the guard select exactly the source summands.",
+      "dependencies": "Nat.choose, Finset.sum and PowerSeries.mk supply binomial coefficients and finite coefficient sums.",
+      "hypotheses": "The index condition n+k=m implies n ≤ m. The condition k ≤ n makes natural subtraction agree with ordinary subtraction.",
+      "nonvacuity": "The degree-one pair (n,k)=(1,0) gives coefficient one.",
+      "quantifiers": "For each nonnegative degree m, sum over all n ≥ 1 and 0 ≤ k ≤ n with n+k=m.",
+      "scope_and_credit": "Paul D. Hanna’s OEIS A181080 revision 6, NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The resulting constant coefficient is one.",
+      "clause": "formal-exponential",
+      "conclusion": "The formal substitution gives exactly exp(L(x)).",
+      "definitions": "PowerSeries.subst takes L as its inner series and PowerSeries.exp ℚ as its outer series.",
+      "dependencies": "Mathlib PowerSeries.exp and PowerSeries.subst.",
+      "hypotheses": "The constant coefficient of L vanishes by the positive-index guard.",
+      "nonvacuity": "The series exists since L has zero constant coefficient. Lean verifies the coefficient at degree zero.",
+      "quantifiers": "One formal power series A is defined over the rationals.",
+      "scope_and_credit": "OEIS A181080 revision 6, NAME and example expansion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is included and has witness 1.",
+      "clause": "integer-coefficients-all-degrees",
+      "conclusion": "Every coefficient equals the rational image of an integer.",
+      "definitions": "PowerSeries.coeff is the ordinary coefficient and (z : ℚ) embeds z in the rational coefficient ring.",
+      "dependencies": "PowerSeries.coeff and the canonical map ℤ → ℚ.",
+      "hypotheses": "The positive exponent and binomial indices are fixed by the definition of A. The coefficient claim has no additional hypotheses.",
+      "nonvacuity": "Lean checks the degree-zero case and the full proposition.",
+      "quantifiers": "Every m ∈ ℕ has an integer witness z that may depend on m.",
+      "scope_and_credit": "The first COMMENTS line poses integrality and OFFSET starts at zero. AUTHOR credits Paul D. Hanna on October 2, 2010.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4cea97e0d17215520e9faf0c669caf2b3b8eb3af7ea35b887353d27bfe0db1dc",
+  "repository": "lean4human/L4H-20261208-091617-2444-HannaA181080Integrality",
+  "reviewer_operation": "site-review--yCHheAIMFlgX8UBnhpwOcnnnHOWBmHoSov2SBHKA6A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The NAME gives the formal exponential with exponent n−k+1 and diagonal degree n+k. The first COMMENTS line quantifies over the entire sequence and OFFSET 0,3 supplies the initial index. Both publication languages and the frozen proposition retain these clauses. The second COMMENTS formula omits +1 and its degree-six coefficient is 327/2. The three batch companions A181070, A181074 and A181078 have different binomial weights and different coefficient sequences. The source labels A181080 a conjecture, and the fixed TrureTuring result verifies all degrees.",
+  "source_digest": "d89f5d73fb9601048a63ca053fa150136b6bb4e84269d80563a8c8ec29fabd05",
+  "target_id": "proposition"
+}
