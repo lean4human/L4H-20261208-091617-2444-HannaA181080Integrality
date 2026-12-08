@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-091617-2444-HannaA181080Integrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the ordinary formal power series\n\\[L(x)=\\sum_{n=1}^{\\infty}\\sum_{k=0}^{n}\\binom{n}{k}^{n-k+1}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x))=\\sum_{m=0}^{\\infty}a_m x^m.\\]\nIs \\(a_m\\in\\mathbb Z\\) for every \\(m\\in\\mathbb N\\)?",
+          "title": "Hanna’s OEIS A181080 integrality conjecture",
+          "value": "The conjecture asks for integrality of every coefficient of a formal exponential built from varying binomial powers. The exact exponent n−k+1 is essential to the integrality assertion."
+        },
+        "zh": {
+          "statement": "定义普通形式幂级数\n\\[L(x)=\\sum_{n=1}^{\\infty}\\sum_{k=0}^{n}\\binom{n}{k}^{n-k+1}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x))=\\sum_{m=0}^{\\infty}a_m x^m.\\]\n是否对每个 \\(m\\in\\mathbb N\\) 都有 \\(a_m\\in\\mathbb Z\\)？",
+          "title": "Hanna 的 OEIS A181080 整系数猜想",
+          "value": "该猜想研究由变动的二项式系数幂构成的形式指数的全部系数整性，准确的指数 n−k+1 对整性至关重要。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A181080, NAME (%N), first COMMENTS line (%C), OFFSET (%O 0,3) and AUTHOR (%A, Paul D. Hanna, Oct 2, 2010). Archived revision #6, Sep 22, 2025.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A181080 on October 2, 2010. TrureTuring records a complete Lean proof of the literal all-degree conjecture in HannaA181080Integrality.result (fixed revision 319003fd4fb142c40fd66dcc33ac1295944461b1). The proof applies a Dold congruence criterion to the weighted binomial array. The source dossier records that the literature screen is incomplete.",
+        "revision": "9458a73e28d82e4791ef55ec5e1e4e4b358b54ec",
+        "sha256": "d89f5d73fb9601048a63ca053fa150136b6bb4e84269d80563a8c8ec29fabd05"
+      },
+      "state": "preparing",
+      "target_digest": "45cd542875254afd9ab6ba2d3efee3fc54d9ed68c5e3bcdaabda3153c6ae88fd"
+    }
+  }
 }
